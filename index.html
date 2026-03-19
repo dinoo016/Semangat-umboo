@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semangat Siang Sayangku</title>
+    <style>
+        :root {
+            --pink-bg: #fff5f5;
+            --heart-color: #d63031;
+            --text-color: #2d3436;
+        }
+
+        body {
+            background-color: var(--pink-bg);
+            font-family: 'Georgia', serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        #main-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(214, 48, 49, 0.1);
+            width: 85%;
+            max-width: 450px;
+            z-index: 10;
+            position: relative;
+            border: 1px solid #ffeaea;
+        }
+
+        h1 { color: var(--heart-color); font-size: 1.4rem; margin-bottom: 20px; }
+        
+        #text-container {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-color);
+            min-height: 200px;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        button {
+            background-color: var(--heart-color);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(214, 48, 49, 0.3);
+        }
+
+        button:hover { transform: scale(1.05); background-color: #b32323; }
+
+        .heart {
+            position: absolute;
+            color: var(--heart-color);
+            animation: float 6s linear infinite;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            20% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1.5) rotate(360deg); opacity: 0; }
+        }
+
+        .hidden { display: none; }
+        .music-info { font-size: 0.8rem; color: #b2bec3; margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop preload="auto">
+        <source src="akad.mp3" type="audio/mpeg">
+        <source src="akad.m4a" type="audio/mp4">
+    </audio>
+
+    <div id="start-screen">
+        <button onclick="startBucin()">Buka Pesan dari Semestamu ❤️</button>
+        <p style="margin-top: 15px; color: #636e72;">(Pastikan volume aktif ya)</p>
+    </div>
+
+    <div id="main-card" class="hidden">
+        <h1>✨ Teruntuk Cantikku ✨</h1>
+        <div id="text-container"></div>
+        <button id="waButton" class="hidden" onclick="balasWA()">Balas ke Sayangku 💞</button>
+        <div class="music-info">♫ Payung Teduh - Akad</div>
+    </div>
+
+    <script>
+        const pesan = [
+            "Halo Cantikku, Sayangku, Semestaku... ❤️",
+            "Cuma mau mampir sebentar di tengah harimu,",
+            "buat ingetin kalau sekarang udah siang.",
+            "Tau ngga? Kaya lirik lagu ini...",
+            "Aku ingin selalu berjalan bersamamu,",
+            "baik dalam terik matahari siang ini, maupun saat hujan nanti.",
+            "Jangan lupa makan siang ya sayang, jangan sampai telat.",
+            "Matahari memang panas, tapi senyum kamu selalu bikin adem hati aku. ✨",
+            "Semangat terus ya, aku selalu bangga punya kamu.",
+            "I love you more than words can say. ❤️",
+            "Kabari aku kalau sudah istirahat ya!"
+        ];
+
+        let speed = 85; 
+        let messageIndex = 0;
+        let charIndex = 0;
+        const textContainer = document.getElementById("text-container");
+
+        function startBucin() {
+            document.getElementById("start-screen").classList.add("hidden");
+            document.getElementById("main-card").classList.remove("hidden");
+            
+            const music = document.getElementById("bgMusic");
+            music.volume = 0.5; 
+            
+            // Perintah play yang lebih kuat
+            var playPromise = music.play();
+            
+            if (playPromise !== undefined) {
+                playPromise.then(_ => {
+                    console.log("Musik diputar!");
+                }).catch(error => {
+                    console.log("Gagal putar: " + error);
+                });
+            }
+            
+            createHearts();
+            typeWriter();
+        }
+
+        function typeWriter() {
+            if (messageIndex < pesan.length) {
+                if (charIndex < pesan[messageIndex].length) {
+                    textContainer.innerHTML += pesan[messageIndex].charAt(charIndex);
+                    charIndex++;
+                    setTimeout(typeWriter, speed);
+                } else {
+                    textContainer.innerHTML += "<br><br>";
+                    messageIndex++;
+                    charIndex = 0;
+                    setTimeout(typeWriter, 1600);
+                }
+            } else {
+                document.getElementById("waButton").classList.remove("hidden");
+            }
+        }
+
+        function createHearts() {
+            setInterval(() => {
+                const heart = document.createElement("div");
+                heart.innerHTML = "❤️";
+                heart.classList.add("heart");
+                heart.style.left = Math.random() * 100 + "vw";
+                heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+                heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+                document.body.appendChild(heart);
+                setTimeout(() => { heart.remove(); }, 6000);
+            }, 450);
+        }
+
+        function balasWA() {
+            const telp = "6285886288264";
+            const text = "Sayang! Makasih ya ucapan siangnya, lagunya bikin baper.. I love you too! ❤️";
+            window.open(`https://wa.me/${telp}?text=${encodeURI(text)}`, '_blank');
+        }
+    </script>
+</body>
+</html>
